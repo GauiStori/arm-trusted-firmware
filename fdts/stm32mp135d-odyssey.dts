@@ -51,7 +51,7 @@
 };
 
 &bsec {
-	board_id: board_id@f0 {
+	board_id: board-id@f0 {
 		reg = <0xf0 0x4>;
 		st,non-secure-otp;
 	};
@@ -59,6 +59,11 @@
 
 &cpu0 {
 	cpu-supply = <&vddcpu>;
+};
+
+&ddr {
+	vdd-supply = <&vdd_ddr>;
+	vref-supply = <&vref_ddr>;
 };
 
 &hash {
@@ -171,7 +176,7 @@
 
 &iwdg2 {
 	timeout-sec = <32>;
-	status = "okay";
+	status = "disabled";
 };
 
 &pwr_regulators {
